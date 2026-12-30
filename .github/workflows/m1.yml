@@ -1,0 +1,26 @@
+name: M1 Cloud Machine
+
+on:
+  workflow_dispatch:
+
+jobs:
+  m1:
+    runs-on: macos-15
+    steps:
+      - name: Check machine
+        run: |
+          echo "===== CPU ====="
+          sysctl -n machdep.cpu.brand_string
+          echo "===== ARCH ====="
+          uname -m
+          echo "===== MEMORY ====="
+          sysctl hw.memsize
+          echo "===== OS ====="
+          sw_vers
+          echo "===== DISK ====="
+          df -h /
+
+      - name: Test Python
+        run: |
+          python3 --version
+          python3 -c "print('Hello from Apple M1!')"
